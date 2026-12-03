@@ -50,33 +50,76 @@
     <div id="history-list" class="history-list"></div>
   </main>
 
-  <!-- VISTA 3: PLAN DE AHORRO (FASE 2) -->
+  <!-- VISTA 3: PLAN DE AHORRO (DISEÑO 2 COLUMNAS) -->
   <main id="view-savings" class="view">
     <header class="section-header">
       <h1>Plan de Ahorro</h1>
     </header>
 
-    <div class="plan-card">
-      <div class="freq-toggle">
-        <button type="button" class="freq-btn active" data-freq="quincenal">Quincenal</button>
-        <button type="button" class="freq-btn" data-freq="mensual">Mensual</button>
-      </div>
+    <!-- FILA 1: BOTONES GRANDES QUINCENAL / MENSUAL -->
+    <div class="freq-pills">
+      <button type="button" class="pill-freq active" data-freq="quincenal">QUINCENAL</button>
+      <button type="button" class="pill-freq" data-freq="mensual">MENSUAL</button>
+    </div>
 
-      <label class="input-label" for="input-income">Tus ingresos (<span id="freq-label-text">quincenales</span>)</label>
-      <div class="amount-wrapper" style="margin-bottom: 0;">
-        <span class="currency">$</span>
+    <!-- FILA 2: CAMPO GRANDE DE INGRESO -->
+    <div class="income-pill">
+      <span class="income-tag">INGRESO</span>
+      <div class="income-input-box">
+        <span class="currency-sm">$</span>
         <input type="text" id="input-income" inputmode="decimal" placeholder="0.00" autocomplete="off" />
       </div>
     </div>
 
-    <div id="plans-container" class="plans-list">
-      <!-- Tarjetas Ligero, Mediano y Agresivo generadas desde JS -->
+    <!-- FILA 3: COLUMNA IZQUIERDA (3 PLANES) + COLUMNA DERECHA (GASTOS FIJOS) -->
+    <div class="split-layout">
+      <!-- IZQUIERDA: BOTONES DE PLANES -->
+      <div id="plans-column" class="left-plans">
+        <!-- Se generan Ligero, Mediano y Agresivo -->
+      </div>
+
+      <!-- DERECHA: APARTADO DE GASTOS FIJOS / MENSUALIDADES -->
+      <div class="right-fixed">
+        <div class="fixed-header-pill">GASTOS FIJOS</div>
+        <div class="fixed-box">
+          <div class="fixed-add-row">
+            <input type="text" id="fixed-name" placeholder="Concepto" autocomplete="off" />
+            <input type="text" id="fixed-amount" inputmode="decimal" placeholder="$0" autocomplete="off" />
+            <button type="button" id="btn-add-fixed" class="btn-mini-add">+</button>
+          </div>
+          <div id="fixed-list" class="fixed-items-list">
+            <!-- Lista de gastos fijos / mensualidades -->
+          </div>
+          <div class="fixed-total-row">
+            <span>Total fijos:</span>
+            <strong id="fixed-total-display">$0.00</strong>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <button id="btn-apply-plan" class="btn-primary" style="margin-top: 16px;" disabled>
-      Aplicar Dinero Libre a Inicio
-    </button>
-    <p id="plan-feedback" class="feedback-msg hidden">✓ Presupuesto libre actualizado en Inicio</p>
+    <!-- FILA 4: DESGLOSE INFERIOR DEL PLAN SELECCIONADO -->
+    <div id="selected-breakdown" class="breakdown-card">
+      <div class="breakdown-title" id="breakdown-plan-title">Desglose Plan Mediano</div>
+      <div class="breakdown-grid">
+        <div class="b-item">
+          <span id="b-save-label">Ahorro (20%)</span>
+          <strong id="b-save-val">$0.00</strong>
+        </div>
+        <div class="b-item">
+          <span id="b-fixed-label">Fijos (50%)</span>
+          <strong id="b-fixed-val">$0.00</strong>
+        </div>
+        <div class="b-item free">
+          <span id="b-free-label">Libre (30%)</span>
+          <strong id="b-free-val">$0.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILA 5: BOTÓN GRANDE APLICAR -->
+    <button id="btn-apply-plan" class="btn-apply-pill" disabled>APLICAR</button>
+    <p id="plan-feedback" class="feedback-msg hidden">✓ Dinero libre aplicado a Inicio</p>
   </main>
 
   <!-- NAVEGACIÓN INFERIOR -->

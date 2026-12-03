@@ -23,7 +23,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   padding-top: env(safe-area-inset-top, 20px);
-  padding-bottom: calc(80px + env(safe-area-inset-bottom, 20px));
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 20px));
   min-height: 100vh;
 }
 
@@ -38,26 +38,42 @@ body {
   display: block;
 }
 
-/* TARJETA DE PRESUPUESTO */
+/* TARJETA DE PRESUPUESTO (INICIO) */
 .budget-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 20px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .budget-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 8px;
 }
 
 .label {
+  display: block;
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 500;
+}
+
+.plan-badge {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(16, 185, 129, 0.14);
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.plan-badge.hidden {
+  display: none;
 }
 
 .btn-edit {
@@ -65,7 +81,7 @@ body {
   color: var(--accent);
   border: none;
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: 99px;
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -117,7 +133,7 @@ body {
 
 /* CUADRÍCULA DE CATEGORÍAS */
 .grid-section h2 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin-bottom: 14px;
   color: var(--muted);
 }
@@ -131,7 +147,7 @@ body {
 .cat-btn {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 22px 16px;
   display: flex;
   flex-direction: column;
@@ -140,7 +156,6 @@ body {
   gap: 10px;
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.1s ease, background-color 0.15s ease;
 }
 
 .cat-btn:active {
@@ -162,7 +177,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .btn-secondary {
@@ -170,7 +185,7 @@ body {
   color: var(--text);
   border: 1px solid var(--border);
   padding: 8px 14px;
-  border-radius: 12px;
+  border-radius: 99px;
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -184,7 +199,7 @@ body {
 .history-item {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 14px 16px;
   display: flex;
   justify-content: space-between;
@@ -224,22 +239,335 @@ body {
   border: none;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: 50%;
   font-weight: bold;
 }
 
-.placeholder-card {
+/* =========================================
+   PLAN DE AHORRO (ESTRUCTURA DE TU BOCETO)
+   ========================================= */
+.freq-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pill-freq {
+  background: var(--card);
+  color: var(--muted);
+  border: 2px solid var(--border);
+  border-radius: 99px;
+  padding: 14px 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.pill-freq.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.income-pill {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 20px;
-  line-height: 1.5;
+  border-radius: 99px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.income-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.income-input-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.currency-sm {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.income-input-box input {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: right;
+  width: 140px;
+  outline: none;
+}
+
+/* DOS COLUMNAS: PLANES IZQUIERDA + GASTOS FIJOS DERECHA */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.left-plans {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-pill-btn {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 14px 10px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  flex: 1;
+  transition: all 0.2s ease;
+}
+
+.plan-pill-btn.selected {
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.plan-pill-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.plan-pill-pct {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.plan-pill-btn.selected .plan-pill-pct {
+  color: #dbeafe;
+}
+
+/* COLUMNA DERECHA: GASTOS FIJOS / MENSUALIDADES */
+.right-fixed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fixed-header-pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 9px 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+.fixed-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 185px;
+}
+
+.fixed-add-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr auto;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.fixed-add-row input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 8px;
+  color: var(--text);
+  font-size: 0.78rem;
+  width: 100%;
+  outline: none;
+}
+
+.btn-mini-add {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  width: 28px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.fixed-items-list {
+  flex: 1;
+  max-height: 110px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.fixed-empty {
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-align: center;
+  margin: auto 0;
+  line-height: 1.3;
+}
+
+.fixed-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+}
+
+.fixed-item-left {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fixed-item-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.fixed-item-amt {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.btn-del-fixed {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-size: 0.85rem;
+  padding-left: 6px;
+}
+
+.fixed-total-row {
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
   color: var(--muted);
 }
 
-.placeholder-card h3 {
+.fixed-total-row strong {
   color: var(--text);
-  margin-bottom: 8px;
+}
+
+/* DESGLOSE INFERIOR */
+.breakdown-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.breakdown-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.b-item {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.b-item span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.b-item strong {
+  font-size: 0.92rem;
+}
+
+.b-item.free strong {
+  color: var(--green);
+}
+
+/* BOTÓN APLICAR TIPO PÍLDORA */
+.btn-apply-pill {
+  display: block;
+  width: 68%;
+  margin: 0 auto;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 99px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.btn-apply-pill:disabled {
+  opacity: 0.4;
+}
+
+.feedback-msg {
+  text-align: center;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.feedback-msg.hidden {
+  display: none;
 }
 
 /* BARRA DE NAVEGACIÓN INFERIOR */
@@ -372,152 +700,4 @@ body {
   padding: 16px;
   font-size: 1.05rem;
   font-weight: 700;
-
-/* ETIQUETA DE PLAN ACTIVO EN INICIO */
-.plan-badge {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--green);
-  background: rgba(16, 185, 129, 0.14);
-  padding: 3px 8px;
-  border-radius: 8px;
-}
-
-.plan-badge.hidden {
-  display: none;
-}
-
-/* VISTA PLAN DE AHORRO */
-.plan-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.freq-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--bg);
-  padding: 4px;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  border: 1px solid var(--border);
-}
-
-.freq-btn {
-  background: none;
-  border: none;
-  color: var(--muted);
-  padding: 10px;
-  border-radius: 9px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-}
-
-.freq-btn.active {
-  background: var(--card-active);
-  color: var(--text);
-}
-
-.input-label {
-  display: block;
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin-bottom: 8px;
-}
-
-.plans-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.tier-card {
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  padding: 16px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-  cursor: pointer;
-}
-
-.tier-card.selected {
-  border-color: var(--accent);
-  background: rgba(59, 130, 246, 0.08);
-}
-
-.tier-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.tier-name {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.tier-tag {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: #252a34;
-  color: var(--muted);
-}
-
-.tier-card.selected .tier-tag {
-  background: var(--accent);
-  color: white;
-}
-
-.tier-breakdown {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  background: var(--bg);
-  padding: 10px;
-  border-radius: 12px;
-}
-
-.tier-col {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.tier-col span {
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-.tier-col strong {
-  font-size: 0.92rem;
-}
-
-.tier-col.highlight strong {
-  color: var(--green);
-}
-
-.btn-primary:disabled {
-  opacity: 0.45;
-}
-
-.feedback-msg {
-  text-align: center;
-  color: var(--green);
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-top: 12px;
-}
-
-.feedback-msg.hidden {
-  display: none;
-}
 }
