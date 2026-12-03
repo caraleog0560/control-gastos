@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gastos-pwa-v6';
+const CACHE_NAME = 'gastos-pwa-v7';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {

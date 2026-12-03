@@ -701,3 +701,96 @@ body {
   font-size: 1.05rem;
   font-weight: 700;
 }
+/* AGRUPACIÓN POR DÍA Y POR MES EN HISTORIAL */
+.history-group {
+  margin-bottom: 14px;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 8px;
+}
+
+.group-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.group-total {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cat-sub {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* BLOQUE DE MESES ANTERIORES */
+.month-group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.month-summary {
+  list-style: none;
+  padding: 15px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.month-summary::-webkit-details-marker {
+  display: none;
+}
+
+.month-summary-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.month-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.month-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.month-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.chevron {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.month-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
