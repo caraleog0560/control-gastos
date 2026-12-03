@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gastos" />
+  <title>Control Rápido</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <!-- VISTA 1: INICIO (REGISTRO RÁPIDO) -->
+  <main id="view-home" class="view active">
+    <header class="budget-card">
+      <div class="budget-header">
+        <div>
+          <span class="label">Dinero Libre Disponible</span>
+          <span id="active-plan-badge" class="plan-badge hidden"></span>
+        </div>
+        <button id="btn-edit-budget" class="btn-edit" aria-label="Editar presupuesto">Editar ✎</button>
+      </div>
+      <div class="budget-main">
+        <h1 id="display-remaining">$0.00</h1>
+        <span class="sub-label">restante</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="budget-footer">
+        <span>Gastado: <strong id="display-spent">$0.00</strong></span>
+        <span>Presupuesto: <strong id="display-budget">$0.00</strong></span>
+      </div>
+    </header>
+
+    <section class="grid-section">
+      <h2>Registrar gasto</h2>
+      <div id="categories-grid" class="categories-grid"></div>
+    </section>
+  </main>
+
+  <!-- VISTA 2: HISTORIAL -->
+  <main id="view-history" class="view">
+    <header class="section-header">
+      <h1>Movimientos</h1>
+      <button id="btn-export-csv" class="btn-secondary">Exportar CSV</button>
+    </header>
+    <div id="history-list" class="history-list"></div>
+  </main>
+
+  <!-- VISTA 3: PLAN DE AHORRO (DISEÑO 2 COLUMNAS) -->
+  <main id="view-savings" class="view">
+    <header class="section-header">
+      <h1>Plan de Ahorro</h1>
+    </header>
+
+    <!-- FILA 1: BOTONES GRANDES QUINCENAL / MENSUAL -->
+    <div class="freq-pills">
+      <button type="button" class="pill-freq active" data-freq="quincenal">QUINCENAL</button>
+      <button type="button" class="pill-freq" data-freq="mensual">MENSUAL</button>
+    </div>
+
+    <!-- FILA 2: CAMPO GRANDE DE INGRESO -->
+    <div class="income-pill">
+      <span class="income-tag">INGRESO</span>
+      <div class="income-input-box">
+        <span class="currency-sm">$</span>
+        <input type="text" id="input-income" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+      </div>
+    </div>
+
+    <!-- FILA 3: COLUMNA IZQUIERDA (3 PLANES) + COLUMNA DERECHA (GASTOS FIJOS) -->
+    <div class="split-layout">
+      <!-- IZQUIERDA: BOTONES DE PLANES -->
+      <div id="plans-column" class="left-plans">
+        <!-- Se generan Ligero, Mediano y Agresivo -->
+      </div>
+
+      <!-- DERECHA: APARTADO DE GASTOS FIJOS / MENSUALIDADES -->
+      <div class="right-fixed">
+        <div class="fixed-header-pill">GASTOS FIJOS</div>
+        <div class="fixed-box">
+          <div class="fixed-add-row">
+            <input type="text" id="fixed-name" placeholder="Concepto" autocomplete="off" />
+            <input type="text" id="fixed-amount" inputmode="decimal" placeholder="$0" autocomplete="off" />
+            <button type="button" id="btn-add-fixed" class="btn-mini-add">+</button>
+          </div>
+          <div id="fixed-list" class="fixed-items-list">
+            <!-- Lista de gastos fijos / mensualidades -->
+          </div>
+          <div class="fixed-total-row">
+            <span>Total fijos:</span>
+            <strong id="fixed-total-display">$0.00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILA 4: DESGLOSE INFERIOR DEL PLAN SELECCIONADO -->
+    <div id="selected-breakdown" class="breakdown-card">
+      <div class="breakdown-title" id="breakdown-plan-title">Desglose Plan Mediano</div>
+      <div class="breakdown-grid">
+        <div class="b-item">
+          <span id="b-save-label">Ahorro (20%)</span>
+          <strong id="b-save-val">$0.00</strong>
+        </div>
+        <div class="b-item">
+          <span id="b-fixed-label">Fijos (50%)</span>
+          <strong id="b-fixed-val">$0.00</strong>
+        </div>
+        <div class="b-item free">
+          <span id="b-free-label">Libre (30%)</span>
+          <strong id="b-free-val">$0.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILA 5: BOTÓN GRANDE APLICAR -->
+    <button id="btn-apply-plan" class="btn-apply-pill" disabled>APLICAR</button>
+    <p id="plan-feedback" class="feedback-msg hidden">✓ Dinero libre aplicado a Inicio</p>
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-target="view-home">
+      <span class="nav-icon">⚡</span>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item" data-target="view-history">
+      <span class="nav-icon">📋</span>
+      <span>Historial</span>
+    </button>
+    <button class="nav-item" data-target="view-savings">
+      <span class="nav-icon">🎯</span>
+      <span>Plan Ahorro</span>
+    </button>
+  </nav>
+
+  <!-- MODAL RÁPIDO PARA INGRESAR MONTO -->
+  <div id="expense-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="modal-cat-title" class="modal-title">Categoría</span>
+        <button id="btn-close-modal" class="btn-close">✕</button>
+      </div>
+      <div class="amount-wrapper">
+        <span class="currency">$</span>
+        <input type="text" id="input-amount" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+      </div>
+      <input type="text" id="input-note" class="note-input" placeholder="Nota (opcional)" autocomplete="off" />
+      <button id="btn-save-expense" class="btn-primary">Guardar Gasto</button>
+    </div>
+  </div>
+
+  <!-- MODAL PARA EDITAR PRESUPUESTO MANUALMENTE -->
+  <div id="budget-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="modal-title">Ajustar Dinero Libre</span>
+        <button id="btn-close-budget" class="btn-close">✕</button>
+      </div>
+      <div class="amount-wrapper">
+        <span class="currency">$</span>
+        <input type="text" id="input-budget" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+      </div>
+      <button id="btn-save-budget" class="btn-primary">Actualizar Presupuesto</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
