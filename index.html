@@ -16,27 +16,28 @@
   <main id="view-home" class="view active">
     <header class="budget-card">
       <div class="budget-header">
-        <span class="label">Presupuesto Mensual</span>
+        <div>
+          <span class="label">Dinero Libre Disponible</span>
+          <span id="active-plan-badge" class="plan-badge hidden"></span>
+        </div>
         <button id="btn-edit-budget" class="btn-edit" aria-label="Editar presupuesto">Editar ✎</button>
       </div>
       <div class="budget-main">
         <h1 id="display-remaining">$0.00</h1>
-        <span class="sub-label">disponible</span>
+        <span class="sub-label">restante</span>
       </div>
       <div class="progress-track">
         <div id="progress-fill" class="progress-fill"></div>
       </div>
       <div class="budget-footer">
         <span>Gastado: <strong id="display-spent">$0.00</strong></span>
-        <span>Tope: <strong id="display-budget">$0.00</strong></span>
+        <span>Presupuesto: <strong id="display-budget">$0.00</strong></span>
       </div>
     </header>
 
     <section class="grid-section">
       <h2>Registrar gasto</h2>
-      <div id="categories-grid" class="categories-grid">
-        <!-- Los botones grandes se generan desde app.js -->
-      </div>
+      <div id="categories-grid" class="categories-grid"></div>
     </section>
   </main>
 
@@ -46,9 +47,7 @@
       <h1>Movimientos</h1>
       <button id="btn-export-csv" class="btn-secondary">Exportar CSV</button>
     </header>
-    <div id="history-list" class="history-list">
-      <!-- Lista de gastos -->
-    </div>
+    <div id="history-list" class="history-list"></div>
   </main>
 
   <!-- VISTA 3: PLAN DE AHORRO (FASE 2) -->
@@ -56,10 +55,28 @@
     <header class="section-header">
       <h1>Plan de Ahorro</h1>
     </header>
-    <div class="placeholder-card">
-      <h3>Fase 2: Distribución Automática</h3>
-      <p>Aquí ingresaremos tus ingresos para calcular las opciones <strong>Ligero, Mediano y Agresivo</strong> y vincular el resultado directamente con tu presupuesto de Inicio.</p>
+
+    <div class="plan-card">
+      <div class="freq-toggle">
+        <button type="button" class="freq-btn active" data-freq="quincenal">Quincenal</button>
+        <button type="button" class="freq-btn" data-freq="mensual">Mensual</button>
+      </div>
+
+      <label class="input-label" for="input-income">Tus ingresos (<span id="freq-label-text">quincenales</span>)</label>
+      <div class="amount-wrapper" style="margin-bottom: 0;">
+        <span class="currency">$</span>
+        <input type="text" id="input-income" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+      </div>
     </div>
+
+    <div id="plans-container" class="plans-list">
+      <!-- Tarjetas Ligero, Mediano y Agresivo generadas desde JS -->
+    </div>
+
+    <button id="btn-apply-plan" class="btn-primary" style="margin-top: 16px;" disabled>
+      Aplicar Dinero Libre a Inicio
+    </button>
+    <p id="plan-feedback" class="feedback-msg hidden">✓ Presupuesto libre actualizado en Inicio</p>
   </main>
 
   <!-- NAVEGACIÓN INFERIOR -->
@@ -87,23 +104,23 @@
       </div>
       <div class="amount-wrapper">
         <span class="currency">$</span>
-        <input type="number" id="input-amount" inputmode="decimal" step="0.01" placeholder="0.00" />
+        <input type="text" id="input-amount" inputmode="decimal" placeholder="0.00" autocomplete="off" />
       </div>
       <input type="text" id="input-note" class="note-input" placeholder="Nota (opcional)" autocomplete="off" />
       <button id="btn-save-expense" class="btn-primary">Guardar Gasto</button>
     </div>
   </div>
 
-  <!-- MODAL PARA EDITAR PRESUPUESTO -->
+  <!-- MODAL PARA EDITAR PRESUPUESTO MANUALMENTE -->
   <div id="budget-modal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-top">
-        <span class="modal-title">Presupuesto del Mes</span>
+        <span class="modal-title">Ajustar Dinero Libre</span>
         <button id="btn-close-budget" class="btn-close">✕</button>
       </div>
       <div class="amount-wrapper">
         <span class="currency">$</span>
-        <input type="number" id="input-budget" inputmode="decimal" step="0.01" placeholder="0.00" />
+        <input type="text" id="input-budget" inputmode="decimal" placeholder="0.00" autocomplete="off" />
       </div>
       <button id="btn-save-budget" class="btn-primary">Actualizar Presupuesto</button>
     </div>

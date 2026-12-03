@@ -372,4 +372,152 @@ body {
   padding: 16px;
   font-size: 1.05rem;
   font-weight: 700;
+
+/* ETIQUETA DE PLAN ACTIVO EN INICIO */
+.plan-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(16, 185, 129, 0.14);
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.plan-badge.hidden {
+  display: none;
+}
+
+/* VISTA PLAN DE AHORRO */
+.plan-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.freq-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+.freq-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 10px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.freq-btn.active {
+  background: var(--card-active);
+  color: var(--text);
+}
+
+.input-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.plans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tier-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.tier-card.selected {
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tier-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tier-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #252a34;
+  color: var(--muted);
+}
+
+.tier-card.selected .tier-tag {
+  background: var(--accent);
+  color: white;
+}
+
+.tier-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.tier-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tier-col span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.tier-col strong {
+  font-size: 0.92rem;
+}
+
+.tier-col.highlight strong {
+  color: var(--green);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+}
+
+.feedback-msg {
+  text-align: center;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.feedback-msg.hidden {
+  display: none;
+}
 }
