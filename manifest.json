@@ -1,0 +1,9 @@
+{
+  "name": "Control Rápido de Gastos",
+  "short_name": "Gastos",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "orientation": "portrait"
+}

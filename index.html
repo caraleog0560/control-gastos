@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gastos" />
+  <title>Control Rápido</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <!-- VISTA 1: INICIO (REGISTRO RÁPIDO) -->
+  <main id="view-home" class="view active">
+    <header class="budget-card">
+      <div class="budget-header">
+        <span class="label">Presupuesto Mensual</span>
+        <button id="btn-edit-budget" class="btn-edit" aria-label="Editar presupuesto">Editar ✎</button>
+      </div>
+      <div class="budget-main">
+        <h1 id="display-remaining">$0.00</h1>
+        <span class="sub-label">disponible</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="budget-footer">
+        <span>Gastado: <strong id="display-spent">$0.00</strong></span>
+        <span>Tope: <strong id="display-budget">$0.00</strong></span>
+      </div>
+    </header>
+
+    <section class="grid-section">
+      <h2>Registrar gasto</h2>
+      <div id="categories-grid" class="categories-grid">
+        <!-- Los botones grandes se generan desde app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- VISTA 2: HISTORIAL -->
+  <main id="view-history" class="view">
+    <header class="section-header">
+      <h1>Movimientos</h1>
+      <button id="btn-export-csv" class="btn-secondary">Exportar CSV</button>
+    </header>
+    <div id="history-list" class="history-list">
+      <!-- Lista de gastos -->
+    </div>
+  </main>
+
+  <!-- VISTA 3: PLAN DE AHORRO (FASE 2) -->
+  <main id="view-savings" class="view">
+    <header class="section-header">
+      <h1>Plan de Ahorro</h1>
+    </header>
+    <div class="placeholder-card">
+      <h3>Fase 2: Distribución Automática</h3>
+      <p>Aquí ingresaremos tus ingresos para calcular las opciones <strong>Ligero, Mediano y Agresivo</strong> y vincular el resultado directamente con tu presupuesto de Inicio.</p>
+    </div>
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-target="view-home">
+      <span class="nav-icon">⚡</span>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item" data-target="view-history">
+      <span class="nav-icon">📋</span>
+      <span>Historial</span>
+    </button>
+    <button class="nav-item" data-target="view-savings">
+      <span class="nav-icon">🎯</span>
+      <span>Plan Ahorro</span>
+    </button>
+  </nav>
+
+  <!-- MODAL RÁPIDO PARA INGRESAR MONTO -->
+  <div id="expense-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="modal-cat-title" class="modal-title">Categoría</span>
+        <button id="btn-close-modal" class="btn-close">✕</button>
+      </div>
+      <div class="amount-wrapper">
+        <span class="currency">$</span>
+        <input type="number" id="input-amount" inputmode="decimal" step="0.01" placeholder="0.00" />
+      </div>
+      <input type="text" id="input-note" class="note-input" placeholder="Nota (opcional)" autocomplete="off" />
+      <button id="btn-save-expense" class="btn-primary">Guardar Gasto</button>
+    </div>
+  </div>
+
+  <!-- MODAL PARA EDITAR PRESUPUESTO -->
+  <div id="budget-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="modal-title">Presupuesto del Mes</span>
+        <button id="btn-close-budget" class="btn-close">✕</button>
+      </div>
+      <div class="amount-wrapper">
+        <span class="currency">$</span>
+        <input type="number" id="input-budget" inputmode="decimal" step="0.01" placeholder="0.00" />
+      </div>
+      <button id="btn-save-budget" class="btn-primary">Actualizar Presupuesto</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
